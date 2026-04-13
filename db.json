@@ -1,0 +1,144 @@
+{
+  "users": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440001",
+      "name": "Test User",
+      "email": "test@example.com",
+      "password": "password123",
+      "created_at": "2026-04-01T10:00:00Z"
+    },
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440002",
+      "name": "Jane Doe",
+      "email": "jane@example.com",
+      "password": "secret123",
+      "created_at": "2026-04-02T10:00:00Z"
+    },
+    {
+      "id": "840453da-cf84-4d42-9f42-9831fd24d5f8",
+      "name": "SUnil ",
+      "email": "sd@example.com",
+      "password": "1234",
+      "created_at": "2026-04-13T12:36:29.150Z"
+    }
+  ],
+  "projects": [
+    {
+      "id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+      "name": "Website Redesign",
+      "description": "Q2 project to modernize our marketing website",
+      "owner_id": "550e8400-e29b-41d4-a716-446655440001",
+      "created_at": "2026-04-01T10:00:00Z"
+    },
+    {
+      "id": "f47ac10b-58cc-4372-a567-0e02b2c3d470",
+      "name": "Mobile App Launch",
+      "description": "Native mobile application for iOS and Android",
+      "owner_id": "550e8400-e29b-41d4-a716-446655440002",
+      "created_at": "2026-04-05T10:00:00Z"
+    },
+    {
+      "name": "CSIU",
+      "description": "Edcucation Projecrt",
+      "id": "arnnC32Q6zs"
+    },
+    {
+      "name": "Testing ",
+      "description": "Jira",
+      "id": "drj68RxRXWM"
+    },
+    {
+      "name": "Not Testing",
+      "description": "Kist",
+      "id": "M49wgubYsLg"
+    },
+    {
+      "name": "dsasa",
+      "description": "Ksi",
+      "id": "L4NlYPRd-aA"
+    },
+    {
+      "name": "ANIS",
+      "id": "hpAxem5fygg"
+    },
+    {
+      "id": "b3692d88-ca53-4fb4-b277-f5d039bf6661",
+      "name": "LACOE",
+      "description": "",
+      "owner_id": "550e8400-e29b-41d4-a716-446655440002",
+      "created_at": "2026-04-13T12:09:39.363Z"
+    },
+    {
+      "id": "7110fab1-ffba-42ba-b982-dfe58da27ca1",
+      "name": "LACOE",
+      "description": "",
+      "owner_id": "550e8400-e29b-41d4-a716-446655440002",
+      "created_at": "2026-04-13T12:09:57.036Z"
+    },
+    {
+      "id": "ef36683a-2a0b-4110-a6e6-9e1cb7171ff2",
+      "name": "LACOE2",
+      "description": "",
+      "owner_id": "550e8400-e29b-41d4-a716-446655440002",
+      "created_at": "2026-04-13T12:10:07.403Z"
+    },
+    {
+      "id": "ec59b5c3-128c-4c36-bac5-c42e255ef181",
+      "name": "NW Project",
+      "description": "",
+      "owner_id": "550e8400-e29b-41d4-a716-446655440002",
+      "created_at": "2026-04-13T12:10:21.148Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "10000000-0000-0000-0000-000000000004",
+      "title": "Updated Title",
+      "description": "Write tests for all API endpoints",
+      "status": "done",
+      "priority": "high",
+      "project_id": "f47ac10b-58cc-4372-a567-0e02b2c3d470",
+      "assignee_id": null,
+      "due_date": "2026-04-25",
+      "created_at": "2026-04-05T10:00:00Z",
+      "updated_at": "2026-04-13T10:03:18.435Z"
+    },
+    {
+      "id": "94c6f1fd-0ef1-4296-9ec8-daef8c4ba589",
+      "title": "Login paged",
+      "description": "",
+      "status": "in_progress",
+      "priority": "medium",
+      "assignee_id": null,
+      "due_date": null,
+      "project_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+      "created_at": "2026-04-13T10:06:21.093Z",
+      "updated_at": "2026-04-13T10:44:44.379Z"
+    },
+    {
+      "id": "2ca6ec52-6889-403b-afde-ee36a4853956",
+      "title": "User ",
+      "description": "",
+      "status": "todo",
+      "priority": "low",
+      "assignee_id": null,
+      "due_date": "2026-04-19",
+      "project_id": "f47ac10b-58cc-4372-a567-0e02b2c3d470",
+      "created_at": "2026-04-13T10:52:11.156Z",
+      "updated_at": "2026-04-13T10:52:11.156Z"
+    },
+    {
+      "id": "20378e0b-01da-4c3b-8605-1b776d0bd9a9",
+      "title": "Testing ",
+      "description": "",
+      "status": "todo",
+      "priority": "low",
+      "assignee_id": null,
+      "due_date": null,
+      "project_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+      "created_at": "2026-04-13T10:52:32.699Z",
+      "updated_at": "2026-04-13T11:29:11.135Z"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
