@@ -62,7 +62,9 @@ const server = http.createServer(async (req, res) => {
   }
 
   const url = new URL(req.url, `http://${req.headers.host}`);
-  const pathname = url.pathname;
+  const pathname = url.pathname.startsWith("/api/")
+    ? url.pathname.replace(/^\/api/, "")
+    : url.pathname;
   const method = req.method;
 
   console.log(`[REQUEST] ${method} ${pathname} | Full URL: ${req.url}`);

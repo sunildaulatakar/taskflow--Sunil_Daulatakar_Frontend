@@ -9,6 +9,24 @@ const middlewares = jsonServer.defaults({ static: "public" });
 server.use(middlewares);
 server.use(jsonServer.bodyParser);
 
+// Rewrite /api requests to root API paths so frontend can use /api prefix.
+server.use((req, res, next) => {
+  if (req.url.startsWith("/api")) {
+    req.url = req.url.replace(/^\/api/, "") || "/";
+  }
+  next();
+});
+
+// Serve the SPA entrypoint for browser refreshes on frontend routes.
+server.get("*", (req, res, next) => {
+  const accept = req.headers.accept || "";
+  const hasExtension = path.extname(req.path) !== "";
+  if (req.method === "GET" && accept.includes("text/html") && !hasExtension) {
+    return res.sendFile(path.join(__dirname, "public", "index.html"));
+  }
+  next();
+});
+
 const getUsers = (db) => db.get("users");
 const getProjects = (db) => db.get("projects");
 const getTasks = (db) => db.get("tasks");
@@ -92,7 +110,18 @@ server.get("/projects", (req, res) => {
   const user = requireAuth(req, res);
   if (!user) return;
 
-  const projects = getProjects(router.db).value();
+  const projects = getProjects(router.db)
+    .value()
+    .map((project) => {
+      const taskCount = getTasks(router.db)
+        .filter({ project_id: project.id })
+        .value().length;
+      return {
+        ...project,
+        taskCount,
+      };
+    });
+
   return res.json({ projects });
 });
 
@@ -114,7 +143,7 @@ server.post("/projects", (req, res) => {
   };
 
   getProjects(router.db).push(newProject).write();
-  return res.status(201).json(newProject);
+  return res.status(201).json({ ...newProject, taskCount: 0 });
 });
 
 server.get("/projects/:id", (req, res) => {

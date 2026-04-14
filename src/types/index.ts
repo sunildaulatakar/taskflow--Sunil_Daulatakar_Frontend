@@ -12,6 +12,7 @@ export interface Project {
   owner_id: string;
   created_at: string;
   tasks?: Task[];
+  taskCount?: number;
 }
 
 export interface Task {

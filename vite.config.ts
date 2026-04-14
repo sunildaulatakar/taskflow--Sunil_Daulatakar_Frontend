@@ -6,18 +6,11 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-      '/auth': {
+      '/api': {
         target: 'http://localhost:4000',
-        changeOrigin: true
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api/, ''),
       },
-      '/projects': {
-        target: 'http://localhost:4000',
-        changeOrigin: true
-      },
-      '/tasks': {
-        target: 'http://localhost:4000',
-        changeOrigin: true
-      }
-    }
-  }
+    },
+  },
 })

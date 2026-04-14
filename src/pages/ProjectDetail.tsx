@@ -32,7 +32,6 @@ export default function ProjectDetail() {
   const [showTaskModal, setShowTaskModal] = useState(false);
   const [editingTask, setEditingTask] = useState<Task | null>(null);
   const [isCreatingTask, setIsCreatingTask] = useState(false);
-  const [taskError, setTaskError] = useState<string | null>(null);
   const [deletingTaskId, setDeletingTaskId] = useState<string | null>(null);
 
   // Fetch project and tasks on mount
@@ -78,7 +77,6 @@ export default function ProjectDetail() {
     if (!id) return;
 
     setIsCreatingTask(true);
-    setTaskError(null);
 
     try {
       const response = await api.post(`/projects/${id}/tasks`, {
@@ -109,7 +107,6 @@ export default function ProjectDetail() {
       if (err.response?.status !== 401) {
         const errorMsg =
           err.response?.data?.error || "Failed to create task";
-        setTaskError(errorMsg);
         toast.current?.show({
           severity: "error",
           summary: "Failed to create task",
@@ -126,7 +123,6 @@ export default function ProjectDetail() {
     if (!editingTask) return;
 
     setIsCreatingTask(true);
-    setTaskError(null);
 
     try {
       const response = await api.patch(`/tasks/${editingTask.id}`, {
@@ -159,7 +155,6 @@ export default function ProjectDetail() {
       if (err.response?.status !== 401) {
         const errorMsg =
           err.response?.data?.error || "Failed to update task";
-        setTaskError(errorMsg);
         toast.current?.show({
           severity: "error",
           summary: "Failed to update task",
@@ -502,7 +497,6 @@ export default function ProjectDetail() {
         onHide={() => {
           setShowTaskModal(false);
           setEditingTask(null);
-          setTaskError(null);
         }}
         onSubmit={editingTask ? handleUpdateTask : handleCreateTask}
         isLoading={isCreatingTask}

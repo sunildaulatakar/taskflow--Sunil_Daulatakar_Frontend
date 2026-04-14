@@ -248,14 +248,6 @@ export default function Projects() {
                     {project.description || "No description"}
                   </p>
 
-                  {/* Task count */}
-                  <div className="text-xs text-gray-500 mb-4">
-                    {project.tasks?.length
-                      ? `${project.tasks.length} task${project.tasks.length !== 1 ? "s" : ""
-                      }`
-                      : "No tasks"}
-                  </div>
-
                   {/* View Button */}
                   <Button
                     label="View Tasks"
